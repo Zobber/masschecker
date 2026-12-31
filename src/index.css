@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --mc-bg: #faf9f6;
+    --mc-ink: #111110;
+    --mc-accent: #d9411a;
+
+    --mc-bg-rgb: 250 249 246;
+    --mc-surface-rgb: 255 255 255;
+    --mc-subtle-rgb: 242 240 235;
+    --mc-border-rgb: 228 225 217;
+    --mc-border-strong-rgb: 201 196 184;
+    --mc-ink-rgb: 17 17 16;
+    --mc-muted-rgb: 94 91 83;
+    --mc-accent-rgb: 217 65 26;
+    --mc-accent-hover-rgb: 191 54 18;
+    --mc-accent-ink-rgb: 255 255 255;
+    --mc-clean-rgb: 21 128 61;
+    --mc-warn-rgb: 180 83 9;
+    --mc-danger-rgb: 220 38 38;
+    accent-color: var(--mc-accent);
+  }
+
+  .dark {
+    color-scheme: dark;
+    --mc-bg: #111110;
+    --mc-ink: #f5f4f0;
+    --mc-accent: #ff5c33;
+
+    --mc-bg-rgb: 17 17 16;
+    --mc-surface-rgb: 25 25 23;
+    --mc-subtle-rgb: 34 34 31;
+    --mc-border-rgb: 44 44 40;
+    --mc-border-strong-rgb: 66 66 59;
+    --mc-ink-rgb: 245 244 240;
+    --mc-muted-rgb: 161 158 147;
+    --mc-accent-rgb: 255 92 51;
+    --mc-accent-hover-rgb: 255 115 79;
+    --mc-accent-ink-rgb: 20 8 4;
+    --mc-clean-rgb: 74 222 128;
+    --mc-warn-rgb: 251 191 36;
+    --mc-danger-rgb: 248 113 113;
+    accent-color: var(--mc-accent);
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased transition-colors duration-150;
+  }
+}
+
+@layer components {
+  .swiss-panel {
+    @apply rounded-lg border border-hairline bg-surface;
+  }
+
+  .swiss-label {
+    @apply font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-muted;
+  }
+
+  .swiss-input {
+    @apply w-full rounded-md border border-hairline-strong bg-paper px-3 py-2 text-xs text-ink placeholder:text-muted/70 transition-colors focus:border-ink focus:outline-none focus:ring-2 focus:ring-signal/25 disabled:opacity-60;
+  }
+
+  .swiss-btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .swiss-btn-signal {
+    @apply swiss-btn bg-signal text-signal-ink hover:bg-signal-hover;
+  }
+
+  .swiss-btn-ink {
+    @apply swiss-btn bg-ink text-paper hover:opacity-90;
+  }
+
+  .swiss-btn-outline {
+    @apply swiss-btn border border-hairline-strong bg-surface text-ink hover:bg-subtle;
+  }
+
+  .swiss-btn-danger {
+    @apply swiss-btn border border-status-danger/40 bg-status-danger/10 text-status-danger hover:bg-status-danger/20;
+  }
+}
+
+@media (forced-colors: active) {
+  .swiss-panel,
+  .swiss-btn-outline,
+  .swiss-input {
+    border-color: ButtonBorder;
+  }
+}
